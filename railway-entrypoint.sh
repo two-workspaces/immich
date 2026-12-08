@@ -11,13 +11,15 @@ notice() {
 	exec node /usr/src/app/railway-notice.js
 }
 
-# 1. Memory. Immich's API and job workers need about 0.6 GB together, more while making
-# thumbnails; below the floor the kernel kills them in a loop. MEMORY_CHECK=false skips.
-FLOOR_MB="${MEMORY_FLOOR_MB:-900}"
+# 1. Memory. Immich runs its API and its job workers as two Node.js processes: about 0.8 GB
+# at rest, and 1.1-1.4 GB while making thumbnails for an upload. At a 1 GB limit (Trial) it was
+# OOM-killed during the first upload burst (tested 2026-12-08), so below the floor it shows a
+# page instead of restarting in a loop. MEMORY_CHECK=false skips the check.
+FLOOR_MB="${MEMORY_FLOOR_MB:-1500}"
 if [ "${MEMORY_CHECK:-true}" != false ] && [ -r /sys/fs/cgroup/memory.max ]; then
 	max=$(cat /sys/fs/cgroup/memory.max)
 	if [ "$max" != max ] && [ "$max" -lt $((FLOOR_MB * 1024 * 1024)) ]; then
-		notice "This service has $((max / 1024 / 1024)) MB of memory; Immich needs at least 1 GB (the Trial plan or above). Raise the memory limit in the service's Settings, or set MEMORY_CHECK=false to try anyway."
+		notice "This service has $((max / 1024 / 1024)) MB of memory; Immich needs about 1.5 GB to make thumbnails without being killed, which takes the Hobby plan or above. Raise the memory limit in the service's Settings, or set MEMORY_CHECK=false to try anyway."
 	fi
 fi
 

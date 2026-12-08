@@ -9,7 +9,7 @@
 - **Yours from the first second.** A fresh Immich makes whoever signs up first its administrator. Here the administrator is created from `IMMICH_ADMIN_EMAIL` and the generated `IMMICH_ADMIN_PASSWORD` on a private port before the public one opens, and the setup endpoint is switched off for good. There is no public sign-up: the administrator adds users.
 - **Four services.** Immich (web app, API and background jobs), Machine-Learning (smart search, face recognition, OCR), Postgres with Immich's VectorChord extension, and Valkey. Photos, videos, thumbnails and the database live on Railway volumes, so they survive redeploys and upgrades.
 - **Works without machine learning.** If the Machine-Learning service has too little memory it stays idle with a message instead of being killed in a loop; Immich treats it as unavailable, and uploads, the timeline and albums keep working.
-- **A clear page instead of a crash loop.** If the admin login is missing, the volume isn't attached, the database can't be reached, or the Immich service has less than about 1 GB of memory, the service shows a page that says what to fix and starts nothing.
+- **A clear page instead of a crash loop.** If the admin login is missing, the volume isn't attached, the database can't be reached, or the Immich service has less than 1.5 GB of memory, the service shows a page that says what to fix and starts nothing.
 
 ## Common Use Cases
 
