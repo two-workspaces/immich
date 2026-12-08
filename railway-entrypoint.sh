@@ -34,17 +34,6 @@ redis_json=$(printf '{"host":"%s","port":%s,"family":0%s}' "$REDIS_HOSTNAME" "${
 	"${REDIS_PASSWORD:+,\"password\":\"$REDIS_PASSWORD\"}")
 export REDIS_URL="ioredis://$(printf %s "$redis_json" | base64 -w0)"
 
-# 4. The first administrator.
-ADMIN_EMAIL="${IMMICH_ADMIN_EMAIL:-}"
-ADMIN_PASSWORD="${IMMICH_ADMIN_PASSWORD:-}"
-case "$ADMIN_EMAIL" in
-	*@*.*) ;;
-	*) notice "IMMICH_ADMIN_EMAIL ('$ADMIN_EMAIL') is not an email address. Set it to the administrator's email." ;;
-esac
-if [ ${#ADMIN_PASSWORD} -lt 12 ]; then
-	notice "IMMICH_ADMIN_PASSWORD is shorter than 12 characters. Set a longer one (it is only used to create the first administrator)."
-fi
-
 echo "railway: waiting for the database"
 for i in $(seq 1 150); do
 	psql "$DB_URL" -qtAc 'select 1' >/dev/null 2>&1 && break
@@ -54,6 +43,16 @@ done
 
 admins=$(psql "$DB_URL" -qtAc 'select count(*) from "user" where "isAdmin" and "deletedAt" is null' 2>/dev/null || echo 0)
 if [ "${admins:-0}" = 0 ]; then
+	# The first administrator, checked only while there is none: editing these later has no effect.
+	ADMIN_EMAIL="${IMMICH_ADMIN_EMAIL:-}"
+	ADMIN_PASSWORD="${IMMICH_ADMIN_PASSWORD:-}"
+	case "$ADMIN_EMAIL" in
+		*@*.*) ;;
+		*) notice "IMMICH_ADMIN_EMAIL ('$ADMIN_EMAIL') is not an email address. Set it to the administrator's email." ;;
+	esac
+	if [ ${#ADMIN_PASSWORD} -lt 12 ]; then
+		notice "IMMICH_ADMIN_PASSWORD is shorter than 12 characters. Set a longer one (it is only used to create the first administrator)."
+	fi
 	echo "railway: no administrator yet; starting Immich on a private port to create one (first boot migrates the database)"
 	IMMICH_HOST=127.0.0.1 IMMICH_PORT=2284 IMMICH_ALLOW_SETUP=true setsid "$BIN/start.sh" &
 	seed=$!
