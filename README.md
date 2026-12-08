@@ -38,9 +38,9 @@
 
 **Add users.** As the administrator, open **Administration > Users > Create user**. Set a storage quota per user there if you like.
 
-**Storage.** Everything you upload lands on the Immich service's volume, at original size, plus thumbnails and transcoded videos (roughly 10–20% more). Railway volumes are limited by plan (0.5 GB on Free, 5 GB on Hobby until you grow the volume, more on Pro), and storage is billed per GB, so a large library is the main cost. Grow the volume in the service's **Settings** before it fills up.
+**Storage.** Everything you upload lands on the Immich service's volume, at original size, plus thumbnails and transcoded videos (roughly 10–20% more). A new volume holds 5 GB on Hobby and 50 GB on Pro; both can be grown in the service's **Settings** (Pro up to 1 TB), and storage is billed per GB, so a large library is the main cost. Grow the volume before it fills up.
 
-**Resources.** RESOURCES_PLACEHOLDER
+**Resources.** Measured on Railway (Immich v3.4.2): the Immich service uses about 0.8 GB at rest and 1.1–1.4 GB while it makes thumbnails for a batch of uploads. At a 1 GB limit (the Trial plan) it was killed during the first upload batch, so it needs the Hobby plan or above, and below 1.5 GB it shows a page saying so instead of restarting in a loop. Machine-Learning downloads about 2.1 GB of models into its volume on first use and keeps them memory-mapped, which Railway's graph shows as 1.6–2.2 GB while jobs run; models unload after 5 minutes idle (`MACHINE_LEARNING_MODEL_TTL`). Below 1.4 GB it stays off and Immich works without smart search and faces. Postgres uses about 0.15 GB (shared buffers set to 128 MB) and Valkey a few tens of MB.
 
 Notes and limits:
 
