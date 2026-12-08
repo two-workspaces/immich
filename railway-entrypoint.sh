@@ -36,8 +36,19 @@ export REDIS_URL="ioredis://$(printf %s "$redis_json" | base64 -w0)"
 
 echo "railway: waiting for the database"
 for i in $(seq 1 150); do
-	psql "$DB_URL" -qtAc 'select 1' >/dev/null 2>&1 && break
-	[ "$i" = 150 ] && notice "The database did not answer for 12 minutes. Check that the Postgres service is running and that DB_URL points at it."
+	err=$(psql "$DB_URL" -qtAc 'select 1' 2>&1 >/dev/null) && break
+	case "$err" in
+		*"password authentication failed"*|*"does not exist"*)
+			notice "The database refused the connection: ${err#*FATAL:  }. Check DB_URL against the Postgres service's variables (its password is set on its first boot and must not change)." ;;
+	esac
+	[ "$i" = 150 ] && notice "The database did not answer for 12 minutes (${err:-no error}). Check that the Postgres service is running and that DB_URL points at it."
+	sleep 5
+done
+
+echo "railway: waiting for Valkey"
+for i in $(seq 1 60); do
+	(exec 3<>"/dev/tcp/$REDIS_HOSTNAME/${REDIS_PORT:-6379}") 2>/dev/null && break
+	[ "$i" = 60 ] && notice "Valkey at $REDIS_HOSTNAME:${REDIS_PORT:-6379} did not answer for 5 minutes. Check that the Valkey service is running and that REDIS_HOSTNAME points at it."
 	sleep 5
 done
 
