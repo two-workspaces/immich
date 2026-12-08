@@ -1,0 +1,7 @@
+{
+  "name": "Immich",
+  "description": "Self-hosted photo and video library: server, ML, Postgres and Valkey.",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/immich/main/icon.svg",
+  "short_name": "Immich Server"
+}
