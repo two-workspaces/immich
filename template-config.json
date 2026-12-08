@@ -129,7 +129,7 @@
       "icon": "https://devicons.railway.app/i/postgresql.svg",
       "name": "Postgres",
       "deploy": {
-        "startCommand": null,
+        "startCommand": "/usr/local/bin/immich-docker-entrypoint.sh postgres -c config_file=/etc/postgresql/postgresql.conf -c shared_buffers=128MB -c dynamic_shared_memory_type=mmap",
         "healthcheckPath": null,
         "restartPolicyType": "ON_FAILURE",
         "restartPolicyMaxRetries": 10

@@ -3,5 +3,6 @@
   "description": "Self-hosted photo and video library: server, ML, Postgres and Valkey.",
   "category": "Other",
   "image": "https://raw.githubusercontent.com/two-workspaces/immich/main/icon.svg",
-  "short_name": "Immich Server"
+  "short_name": "Immich Server",
+  "id": "958b4342-48e9-4d7c-ab1f-dc2087e7ac80"
 }
