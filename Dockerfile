@@ -2,7 +2,7 @@
 # administrator from Railway variables before the public port opens (a fresh Immich makes
 # whoever signs up first its admin), turns the setup endpoints off for good, and shows a
 # page that says what to fix instead of a crash loop.
-FROM ghcr.io/immich-app/immich-server:v3.4.2
+FROM ghcr.io/immich-app/immich-server:v3.4.3
 
 COPY --chmod=0755 railway-entrypoint.sh /usr/src/app/server/bin/railway-entrypoint.sh
 COPY railway-notice.js /usr/src/app/railway-notice.js

@@ -189,7 +189,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "valkey/valkey:9.0.8-alpine"
+        "image": "valkey/valkey:9.0.9-alpine"
       },
       "variables": {
         "VALKEY_PASSWORD": {
